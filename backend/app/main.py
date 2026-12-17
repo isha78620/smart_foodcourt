@@ -32,18 +32,8 @@ from app.routes.customer import contact
 from app.routes import business_recommendations
 
 # Admin routers
-from app.routes.admin import dashboard as admin_dashboard
-from app.routes.admin import orders as admin_orders
-from app.routes.admin import admin as admin_router
-from app.routes.admin import ai as admin_ai
-from app.routes.admin import analytics as admin_analytics
-from app.routes.admin import deliveries as admin_deliveries
-from app.routes.admin import feedback as admin_feedback
-from app.routes.admin import foods as admin_foods
-from app.routes.admin import ingredients as admin_ingredients
-from app.routes.admin import inventory as admin_inventory
-from app.routes.admin import kitchen as admin_kitchen
-from app.routes.admin import users as admin_users
+# Admin router
+from app.routes import admin as admin_router
 
 # Restaurant Side routers
 from app.routes.restaurant import restaurant as restaurant_side
@@ -131,7 +121,6 @@ app.add_middleware(
 app.include_router(registration_router)
 app.include_router(notifications.router)
 app.include_router(login_router)
-app.include_router(admin_feedback.router)
 app.include_router(contact.router)
 # Register Customer routers
 app.include_router(restaurant.router)
@@ -148,17 +137,8 @@ app.include_router(business_recommendations.router)
 
 
 # Register Admin routers
-app.include_router(admin_orders.router)
-app.include_router(admin_dashboard.router)
+# Register Admin Router
 app.include_router(admin_router.router)
-app.include_router(admin_ai.router)
-# app.include_router(admin_analytics.router)
-app.include_router(admin_deliveries.router)
-app.include_router(admin_foods.router)
-app.include_router(admin_ingredients.router)
-app.include_router(admin_inventory.router)
-app.include_router(admin_kitchen.router)
-app.include_router(admin_users.router)
 
 
 # Register Restaurant Side routers
@@ -201,27 +181,4 @@ async def database_test():
     }
 
 
-@app.get("/check-analytics-routes")
-async def check_analytics_routes():
-    return {
-        "router_prefix": getattr(admin_analytics.router, "prefix", None),
-        "router_routes": [
-            {
-                "path": route.path,
-                "name": route.name,
-                "methods": list(route.methods or [])
-            }
-            for route in admin_analytics.router.routes
-        ],
-        "registered_analytics_routes": [
-            {
-                "path": route.path,
-                "name": route.name,
-                "methods": list(route.methods or [])
-            }
-            for route in app.routes
-            if "analytics" in getattr(route, "path", "").lower()
-        ]
-    }
 # Register Admin Analytics Router
-app.include_router(admin_analytics.router)
