@@ -108,6 +108,7 @@ app.add_middleware(
     "http://127.0.0.1:5173",
     "http://localhost:5175",
     "http://127.0.0.1:5175",
+    "https://smart-foodcourt-jnn4.vercel.app",
     "https://smart-foodcourt.vercel.app",
 ],
     allow_credentials=True,
