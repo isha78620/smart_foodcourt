@@ -7,13 +7,13 @@ export const API_URL =
   (window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1")
     ? "http://127.0.0.1:8000"
-    : "https://foram-food-project.onrender.com");
+    : "https://smart-foodcourt-backend.onrender.com");
 
 const api = axios.create({
   baseURL: API_URL,
 });
 
-// Attach the token belonging to the active account in this tab.
+// Attach token belonging to active account
 api.interceptors.request.use(
   (config) => {
     const activeRole = sessionStorage.getItem("active_role");
@@ -31,7 +31,6 @@ api.interceptors.request.use(
       token = localStorage.getItem(`${activeRole}_token`);
     }
 
-    // Support older sessions if no active role is available.
     if (!activeRole) {
       token = localStorage.getItem("smartfoodcourt_token");
     }
