@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+node_modules/
+dist/
+
+*.zip
+github_temp/backend/generated/
+backend/generated/
+backend/static/profile_images/

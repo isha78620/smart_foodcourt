@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+pymongo
+python-dotenv
+passlib[bcrypt]
+bcrypt
+python-jose[cryptography]
+email-validator
+httpx
+python-multipart
+pandas
+scikit-learn

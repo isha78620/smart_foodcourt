@@ -1,0 +1,432 @@
+/* =========================================
+   RESTAURANT HEADER
+========================================= */
+
+.restaurant-header {
+  width: 100%;
+  min-height: 85px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eee9df;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  position: relative;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.restaurant-header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.restaurant-header-left h1 {
+  margin: 0;
+  color: #292929;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.restaurant-header-left p {
+  margin: 5px 0 0;
+  color: #888277;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.restaurant-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* =========================================
+   NOTIFICATION BUTTON
+========================================= */
+
+.restaurant-notification-wrapper {
+  position: relative;
+}
+
+.restaurant-notification-button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid #eee9df;
+  border-radius: 13px;
+  background: #fffdf8;
+  color: #554c3d;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.restaurant-notification-button:hover {
+  background: #fff4d6;
+  border-color: #e9c46a;
+  color: #bd8d25;
+  transform: translateY(-2px);
+}
+
+.restaurant-notification-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d9534f;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   NOTIFICATION DROPDOWN
+========================================= */
+
+.restaurant-notification-dropdown {
+  position: absolute;
+  top: 57px;
+  right: 0;
+  width: 360px;
+  max-width: calc(100vw - 30px);
+  background: #ffffff;
+  border: 1px solid #eee9df;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  animation: notificationSlide 0.2s ease;
+  z-index: 1000;
+}
+
+@keyframes notificationSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   DROPDOWN HEADING
+========================================= */
+
+.restaurant-notification-heading {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1eee8;
+}
+
+.restaurant-notification-heading h3 {
+  margin: 0;
+  color: #292929;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.restaurant-notification-heading span {
+  display: block;
+  margin-top: 4px;
+  color: #928b80;
+  font-size: 12px;
+}
+
+.restaurant-notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.restaurant-notification-actions button {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9px;
+  background: #f8f6f1;
+  color: #625b50;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.restaurant-notification-actions button:hover {
+  background: #fff0c7;
+  color: #bd8d25;
+}
+
+.restaurant-notification-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MARK ALL AS READ
+========================================= */
+
+.restaurant-mark-all {
+  width: 100%;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-bottom: 1px solid #f1eee8;
+  background: #fffaf0;
+  color: #a77b1c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.restaurant-mark-all:hover {
+  background: #fff2d1;
+}
+
+/* =========================================
+   NOTIFICATION LIST
+========================================= */
+
+.restaurant-notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.restaurant-notification-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.restaurant-notification-list::-webkit-scrollbar-thumb {
+  background: #e5d9bd;
+  border-radius: 10px;
+}
+
+.restaurant-notification-empty {
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #a29a8d;
+  font-size: 13px;
+}
+
+.restaurant-notification-empty p {
+  margin: 0;
+}
+
+/* =========================================
+   NOTIFICATION ITEM
+========================================= */
+
+.restaurant-notification-item {
+  padding: 15px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid #f3f0eb;
+  transition: background 0.2s ease;
+}
+
+.restaurant-notification-item:hover {
+  background: #fffdf8;
+}
+
+.restaurant-notification-item.unread {
+  background: #fffaf0;
+}
+
+.restaurant-notification-content {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.restaurant-notification-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.restaurant-notification-title strong {
+  color: #35312b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.restaurant-unread-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d5a52e;
+}
+
+.restaurant-notification-content p {
+  margin: 6px 0;
+  color: #777166;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.restaurant-notification-date {
+  color: #a49c90;
+  font-size: 10px;
+}
+
+.restaurant-notification-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.restaurant-notification-item-actions button {
+  width: 29px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #928a7e;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.restaurant-notification-item-actions button:hover {
+  background: #fff0c7;
+  color: #a77b1c;
+}
+
+/* =========================================
+   DROPDOWN FOOTER
+========================================= */
+
+.restaurant-notification-footer {
+  padding: 13px;
+  text-align: center;
+  background: #fffdf8;
+  border-top: 1px solid #f1eee8;
+  color: #a18d66;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .restaurant-header {
+    min-height: 72px;
+    padding: 13px 16px;
+  }
+
+  .restaurant-header-left h1 {
+    font-size: 19px;
+  }
+
+  .restaurant-header-left p {
+    font-size: 11px;
+  }
+
+  .restaurant-notification-dropdown {
+    position: fixed;
+    top: 80px;
+    right: 12px;
+    width: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .restaurant-header {
+    padding: 12px;
+  }
+
+  .restaurant-header-left h1 {
+    font-size: 16px;
+  }
+
+  .restaurant-header-left p {
+    font-size: 10px;
+  }
+
+  .restaurant-notification-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .restaurant-notification-dropdown {
+    width: calc(100vw - 24px);
+    right: 12px;
+  }
+}
+
+/* Restaurant Logo */
+.restaurant-header-logo {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 1px solid #eee3ca;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.restaurant-header-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Align logo and dashboard title */
+.restaurant-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.restaurant-header-left > div {
+  min-width: 0;
+}
+
+.restaurant-header-left h1 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.restaurant-header-left p {
+  font-size: 13px;
+  margin-top: 5px;
+}

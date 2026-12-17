@@ -1,0 +1,335 @@
+
+/* =========================================
+   SMART FOODCOURT - ADMIN SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 265px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  background: #292524;
+  color: #faf7f2;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  box-shadow: 5px 0 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Sidebar Header */
+
+.sidebar-header {
+  min-height: 85px;
+  padding: 17px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sidebar-brand img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  border-radius: 11px;
+  background: #faf7f2;
+  flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 5px;
+  white-space: nowrap;
+}
+
+.sidebar-brand span {
+  display: block;
+  font-size: 11px;
+  color: #e7a66a;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-close {
+  display: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  color: #faf7f2;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+/* Navigation */
+
+.sidebar-nav {
+  flex: 1;
+  padding: 22px 13px;
+  overflow-y: auto;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: #57504a;
+  border-radius: 10px;
+}
+
+.sidebar-section-title {
+  padding: 0 12px;
+  margin: 0 0 14px;
+  color: #a8a29e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Navigation Links */
+
+.sidebar-link {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 13px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #d6d0ca;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  color: #b8aaa0;
+  transition: color 0.2s ease;
+}
+
+.sidebar-link span {
+  white-space: nowrap;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.sidebar-link:hover svg {
+  color: #e7a66a;
+}
+
+/* Active Link */
+
+.sidebar-link.active {
+  background: #c65d3a;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(198, 93, 58, 0.25);
+}
+
+.sidebar-link.active svg {
+  color: #ffffff;
+}
+
+/* Sidebar Footer */
+
+.sidebar-footer {
+  padding: 16px 15px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sidebar-logout {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: rgba(198, 93, 58, 0.12);
+  border: 1px solid rgba(198, 93, 58, 0.2);
+  border-radius: 10px;
+  color: #f2a58a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-logout:hover {
+  background: #c65d3a;
+  color: #ffffff;
+}
+
+.sidebar-footer p {
+  margin: 14px 0 0;
+  text-align: center;
+  color: #92877e;
+  font-size: 10px;
+}
+
+/* Overlay */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 270px;
+    transform: translateX(-100%);
+    z-index: 300;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: flex;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 250;
+    backdrop-filter: blur(2px);
+  }
+}
+
+@media (min-width: 769px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+}
+/* SIDEBAR BRAND */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.sidebar-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.sidebar-brand-text h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.sidebar-brand-text span {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.2;
+  opacity: 0.75;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-logo {
+  width: 52px;
+  height: 62px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sidebar-brand-text h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sidebar-brand-text span {
+  margin-top: 3px;
+  font-size: 12px;
+}
+/* ADMIN SIDEBAR LOGO FIX */
+.sidebar .sidebar-header .sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sidebar .sidebar-header img.admin-sidebar-logo {
+  width: 52px !important;
+  height: 62px !important;
+  min-width: 52px;
+  max-width: 52px;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.sidebar-brand-text {
+  min-width: 0;
+}

@@ -1,0 +1,614 @@
+
+/* =========================================
+   SMART FOODCOURT - DELIVERY PARTNER DASHBOARD
+   Theme: Cream + Gold + Charcoal
+========================================= */
+
+:root {
+  --partner-primary: #e9c46a;
+  --partner-primary-dark: #d6a943;
+  --partner-bg: #faf8f3;
+  --partner-white: #ffffff;
+  --partner-text: #292820;
+  --partner-muted: #858278;
+  --partner-border: #eee9df;
+  --partner-green: #23865b;
+  --partner-red: #d9534f;
+  --partner-blue: #3977b8;
+  --partner-shadow: 0 8px 28px rgba(50, 43, 25, 0.07);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.partner-dashboard {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 34px 4%;
+  background: var(--partner-bg);
+  color: var(--partner-text);
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.partner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 34px;
+  margin-bottom: 30px;
+  background: linear-gradient(120deg, #fffdf7, #fff8e7);
+  border: 1px solid #f0e5c9;
+  border-radius: 20px;
+  box-shadow: var(--partner-shadow);
+}
+
+.partner-header > div:first-child > p {
+  margin: 0 0 9px;
+  color: #bd8e2e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.partner-header h1 {
+  margin: 0;
+  color: var(--partner-text);
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.partner-header > div:first-child > span {
+  display: block;
+  margin-top: 9px;
+  color: var(--partner-muted);
+  font-size: 14px;
+}
+
+.partner-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.partner-header-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--partner-border);
+  border-radius: 11px;
+  background: white;
+  color: var(--partner-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.partner-header-actions button:first-child:hover {
+  background: var(--partner-primary);
+  border-color: var(--partner-primary);
+  transform: translateY(-2px);
+}
+
+.partner-header-actions button:last-child {
+  color: #b94740;
+  border-color: #f1d8d5;
+}
+
+.partner-header-actions button:last-child:hover {
+  color: white;
+  background: #c94e47;
+  border-color: #c94e47;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.partner-alert {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: partnerFadeIn 0.3s ease;
+}
+
+.partner-alert.error {
+  color: #a33c35;
+  background: #fff0ee;
+  border: 1px solid #f4ceca;
+}
+
+.partner-alert.success {
+  color: #20734e;
+  background: #eaf8ef;
+  border: 1px solid #ccebd7;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.partner-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 38px;
+}
+
+.partner-summary > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 155px;
+  padding: 25px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--partner-white);
+  border: 1px solid var(--partner-border);
+  border-radius: 17px;
+  box-shadow: var(--partner-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.partner-summary > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 32px rgba(50, 43, 25, 0.11);
+}
+
+.partner-summary > div::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -25px;
+  bottom: -30px;
+  border-radius: 50%;
+  background: rgba(233, 196, 106, 0.13);
+}
+
+.partner-summary > div:nth-child(1) > svg {
+  color: #b98a2b;
+}
+
+.partner-summary > div:nth-child(2) > svg {
+  color: var(--partner-blue);
+}
+
+.partner-summary > div:nth-child(3) > svg {
+  color: var(--partner-green);
+}
+
+.partner-summary > div > span {
+  margin-top: 17px;
+  color: var(--partner-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.partner-summary > div > strong {
+  margin-top: 5px;
+  color: var(--partner-text);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* =========================================
+   ORDERS SECTION
+========================================= */
+
+.partner-orders {
+  width: 100%;
+}
+
+.partner-orders h2 {
+  margin: 0 0 22px;
+  color: var(--partner-text);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.partner-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 35px;
+  background: white;
+  border: 1px dashed #e5d9b9;
+  border-radius: 17px;
+  text-align: center;
+}
+
+.partner-empty > svg {
+  margin-bottom: 16px;
+  color: #c49a42;
+}
+
+.partner-empty h3 {
+  margin: 0;
+  color: var(--partner-text);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.partner-empty p {
+  margin: 9px 0 0;
+  color: var(--partner-muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   ORDER GRID
+========================================= */
+
+.partner-order-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+}
+
+/* =========================================
+   ORDER CARD
+========================================= */
+
+.partner-order-card {
+  min-width: 0;
+  padding: 23px;
+  background: var(--partner-white);
+  border: 1px solid var(--partner-border);
+  border-radius: 17px;
+  box-shadow: var(--partner-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: partnerFadeIn 0.45s ease both;
+}
+
+.partner-order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(50, 43, 25, 0.1);
+}
+
+/* =========================================
+   ORDER TOP
+========================================= */
+
+.partner-order-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #f0ede6;
+}
+
+.partner-order-top > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.partner-order-top > div > span {
+  margin-bottom: 7px;
+  color: var(--partner-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.partner-order-top > div > strong {
+  color: var(--partner-text);
+  font-size: 13px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.partner-status {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: capitalize;
+  letter-spacing: 0.4px;
+}
+
+.partner-status.assigned {
+  color: #9a6a10;
+  background: #fff4d8;
+}
+
+.partner-status.picked_up {
+  color: #28649a;
+  background: #e7f2ff;
+}
+
+.partner-status.out_for_delivery {
+  color: #7250a5;
+  background: #f1eaff;
+}
+
+.partner-status.delivered {
+  color: #20734e;
+  background: #e7f7ed;
+}
+
+/* =========================================
+   ORDER DETAILS
+========================================= */
+
+.partner-order-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f4f1eb;
+}
+
+.partner-order-detail > span {
+  color: var(--partner-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.partner-order-detail > strong {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #37362f;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.partner-order-detail > strong svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #bf963f;
+}
+
+/* =========================================
+   GOOGLE MAP LINK
+========================================= */
+
+.partner-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: #3977b8;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.partner-map-link:hover {
+  color: #1c548d;
+  text-decoration: underline;
+}
+
+/* =========================================
+   COMMON ACTION BUTTONS
+========================================= */
+
+.partner-action,
+.partner-location-button,
+.partner-location-stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 45px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.partner-action {
+  color: #292820;
+  background: var(--partner-primary);
+}
+
+.partner-action:hover {
+  background: var(--partner-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(214, 169, 67, 0.22);
+}
+
+.partner-location-button {
+  color: white;
+  background: #343d38;
+}
+
+.partner-location-button:hover {
+  background: #202923;
+  transform: translateY(-2px);
+}
+
+.partner-location-stop {
+  color: #b9443d;
+  background: #fff0ee;
+  border: 1px solid #f1d4d0;
+}
+
+.partner-location-stop:hover {
+  color: white;
+  background: #c94e47;
+}
+
+/* =========================================
+   COMPLETED DELIVERY
+========================================= */
+
+.partner-complete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 13px;
+  color: #20734e;
+  background: #eaf8ef;
+  border: 1px solid #d1edd9;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.partner-complete svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.partner-dashboard > p {
+  padding: 50px 15px;
+  color: var(--partner-muted);
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes partnerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .partner-dashboard {
+    padding: 25px 3%;
+  }
+
+  .partner-order-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-summary {
+    gap: 15px;
+  }
+
+  .partner-summary > div {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .partner-dashboard {
+    padding: 16px 12px;
+  }
+
+  .partner-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px 18px;
+    gap: 20px;
+    border-radius: 15px;
+  }
+
+  .partner-header h1 {
+    font-size: 23px;
+  }
+
+  .partner-header-actions {
+    width: 100%;
+  }
+
+  .partner-header-actions button {
+    flex: 1;
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+
+  .partner-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .partner-summary > div {
+    min-height: 125px;
+    padding: 19px;
+  }
+
+  .partner-summary > div > span {
+    margin-top: 12px;
+  }
+
+  .partner-summary > div > strong {
+    font-size: 26px;
+  }
+
+  .partner-orders h2 {
+    font-size: 19px;
+  }
+
+  .partner-order-card {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .partner-order-top {
+    flex-direction: column;
+  }
+
+  .partner-status {
+    align-self: flex-start;
+  }
+
+  .partner-empty {
+    min-height: 240px;
+    padding: 22px;
+  }
+}

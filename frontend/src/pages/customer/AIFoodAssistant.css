@@ -1,0 +1,1238 @@
+
+/* =========================================
+   AI ASSISTANT BUTTON
+========================================= */
+
+.sf-ai-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--primary, #c65d3a);
+  color: #fff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sf-ai-button:hover {
+  background: var(--primary-dark, #a94729);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   MAIN CHAT WINDOW
+========================================= */
+
+.ai-chat-window {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+
+  width: min(1050px, 94vw) !important;
+  height: min(850px, 92dvh) !important;
+  max-height: 92dvh !important;
+
+  background: #fff;
+  border: 1px solid #eadfd8;
+  border-radius: 20px;
+  box-shadow: 0 18px 65px rgba(45, 30, 20, 0.28);
+  z-index: 999999;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+/* Fullscreen mode */
+
+.ai-chat-window.ai-fullscreen {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+
+  border-radius: 0 !important;
+  border: none;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ai-chat-header {
+  background: #c65d3a;
+  color: #fff;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ai-header-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ai-chat-header h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ai-chat-header p {
+  margin: 0;
+  font-size: 11px;
+  color: #fff2ed;
+}
+
+.ai-online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #a7e17b;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.ai-avatar {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #e7a66a;
+}
+
+.ai-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar-mouth {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: 7px;
+  height: 3px;
+  background: #5a1e18;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.ai-avatar.speaking .avatar-mouth {
+  opacity: 1;
+  animation: avatarTalking 0.2s infinite alternate;
+}
+
+@keyframes avatarTalking {
+  from {
+    height: 2px;
+    transform: translateX(-50%) scaleX(0.8);
+  }
+
+  to {
+    height: 7px;
+    transform: translateX(-50%) scaleX(1.2);
+  }
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.ai-header-icon,
+.ai-voice-toggle,
+.ai-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: background 0.2s ease;
+}
+
+.ai-header-icon {
+  width: 35px;
+  height: 35px;
+}
+
+.ai-header-icon:hover,
+.ai-voice-toggle:hover,
+.ai-close-button:hover {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.ai-voice-toggle {
+  min-width: 35px;
+  height: 35px;
+  font-size: 17px;
+}
+
+.ai-close-button {
+  width: 35px;
+  height: 35px;
+  font-size: 27px;
+  line-height: 1;
+}
+
+/* =========================================
+   CHAT MESSAGE AREA
+========================================= */
+
+.ai-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  background: #faf7f2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ai-chat-messages::-webkit-scrollbar {
+  width: 7px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb {
+  background: #d7b6a7;
+  border-radius: 10px;
+}
+
+.ai-message-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 95%;
+}
+
+.ai-message-wrapper.customer {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.ai-message-wrapper.assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+/* =========================================
+   MESSAGE BUBBLES
+========================================= */
+
+.ai-message {
+  padding: 12px 15px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.ai-message.customer {
+  background: #c65d3a;
+  color: #fff;
+  border-bottom-right-radius: 3px;
+}
+
+.ai-message.assistant {
+  background: #fff;
+  color: #292524;
+  border: 1px solid #e7e0d8;
+  border-bottom-left-radius: 3px;
+}
+
+/* =========================================
+   RECOMMENDATIONS
+========================================= */
+
+.ai-recommendations {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.ai-recommendations-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ai-recommendations h4 {
+  color: #292524;
+  font-size: 15px;
+  margin: 0;
+}
+
+.ai-add-all-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #c65d3a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-add-all-button:hover {
+  background: #a94729;
+}
+
+.ai-add-all-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   FOOD CARDS
+========================================= */
+
+.ai-food-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e7e0d8;
+  border-radius: 13px;
+  padding: 13px;
+  margin-bottom: 13px;
+  box-shadow: 0 3px 12px rgba(80, 50, 35, 0.06);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-food-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(80, 50, 35, 0.1);
+}
+
+.ai-food-image-wrapper {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 13px;
+  background: #f8e8df;
+}
+
+.ai-food-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-food-details h5 {
+  margin: 0 0 5px;
+  color: #292524;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ai-food-category {
+  color: #c65d3a;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.ai-food-description {
+  color: #78716c;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+/* =========================================
+   FOOD TAGS
+========================================= */
+
+.ai-food-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.ai-food-tags span {
+  background: #f8e8df;
+  color: #9d452c;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   INGREDIENTS AND RESTAURANT
+========================================= */
+
+.ai-food-extra,
+.ai-food-restaurant {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #eee2dc;
+}
+
+.ai-food-extra strong,
+.ai-food-restaurant strong {
+  display: block;
+  color: #9d452c;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.ai-food-extra p,
+.ai-food-restaurant p {
+  color: #51443d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ai-food-restaurant small {
+  display: block;
+  color: #777;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PRICE AND DISCOUNT
+========================================= */
+
+.ai-food-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.ai-food-price {
+  color: #c65d3a;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.ai-food-discount {
+  background: #e6f4e8;
+  color: #26723b;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ADD TO CART
+========================================= */
+
+.ai-add-cart-button {
+  width: 100%;
+  margin-top: 13px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 9px;
+  background: #c65d3a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ai-add-cart-button:hover {
+  background: #a94729;
+}
+
+.ai-add-cart-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LOADING ANIMATION
+========================================= */
+
+.ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-loading span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c65d3a;
+  animation: ai-bounce 1s infinite alternate;
+}
+
+.ai-loading span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-loading span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.ai-loading small {
+  color: #78716c;
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+@keyframes ai-bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   QUICK PROMPTS
+========================================= */
+
+.ai-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 15px;
+  background: #fff;
+  border-top: 1px solid #eee2dc;
+  flex-shrink: 0;
+}
+
+.ai-quick-chip {
+  border: 1px solid #e7e0d8;
+  background: #faf7f2;
+  color: #51443d;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ai-quick-chip:hover {
+  background: #f8e8df;
+  border-color: #c65d3a;
+}
+
+/* =========================================
+   VOICE STATUS
+========================================= */
+
+.ai-voice-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 13px;
+  font-size: 12px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.ai-voice-banner.listening {
+  background: #fff7ed;
+  color: #9a3412;
+  border-top: 1px solid #fed7aa;
+}
+
+.ai-voice-banner.info {
+  background: #ecfdf5;
+  color: #065f46;
+  border-top: 1px solid #a7f3d0;
+}
+
+.ai-voice-banner.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-top: 1px solid #fecaca;
+}
+
+.ai-voice-dismiss {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* =========================================
+   INPUT AREA
+========================================= */
+
+.ai-chat-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  background: #fff;
+  border-top: 1px solid #e7e0d8;
+  flex-shrink: 0;
+}
+
+.ai-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e7e0d8;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+  color: #292524;
+}
+
+.ai-chat-input input:focus {
+  border-color: #c65d3a;
+  box-shadow: 0 0 0 2px rgba(198, 93, 58, 0.1);
+}
+
+.ai-mic-button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #f8e8df;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ai-mic-button.listening {
+  background: #fee2e2;
+}
+
+.ai-send-button {
+  width: 42px;
+  height: 42px;
+  background: #c65d3a;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ai-send-button:hover {
+  background: #a94729;
+}
+
+.ai-send-button:disabled,
+.ai-mic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-voice-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #78716c;
+  padding: 0 8px 10px;
+  margin: 0;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .ai-chat-window {
+    width: 96vw !important;
+    height: 94dvh !important;
+    max-height: 94dvh !important;
+    border-radius: 14px !important;
+  }
+
+  .ai-chat-window.ai-fullscreen {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+
+  .ai-chat-header {
+    padding: 11px;
+    gap: 6px;
+  }
+
+  .ai-chat-header h3 {
+    font-size: 13px;
+  }
+
+  .ai-chat-header p {
+    font-size: 10px;
+  }
+
+  .ai-avatar {
+    width: 37px;
+    height: 37px;
+  }
+
+  .ai-header-actions {
+    gap: 2px;
+  }
+
+  .ai-header-icon,
+  .ai-voice-toggle,
+  .ai-close-button {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
+
+  .ai-chat-messages {
+    padding: 12px;
+  }
+
+  .ai-food-image-wrapper {
+    height: 170px;
+  }
+
+  .ai-food-details h5 {
+    font-size: 15px;
+  }
+
+  .ai-quick-prompts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .ai-quick-chip {
+    flex-shrink: 0;
+  }
+
+  .sf-ai-button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE NAVIGATION MENU
+========================================= */
+
+@media (max-width: 760px) {
+  .sf-nav-links {
+    background: rgba(0, 0, 0, 0.90) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 0 !important;
+    gap: 0 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .sf-nav-links a {
+    color: #fff !important;
+    padding: 12px 20px !important;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .sf-nav-links a:hover {
+    background: rgba(198, 93, 58, 0.22);
+    color: #e7a66a !important;
+  }
+
+  .sf-mobile-menu-toggle {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   AI ASSISTANT CART AND CHECKOUT
+========================================= */
+
+.ai-cart-panel,
+.ai-checkout-panel {
+  margin: 12px;
+  padding: 16px;
+  background: #fffaf6;
+  border: 1px solid #efd8ca;
+  border-radius: 15px;
+  color: #39251d;
+  max-height: 55%;
+  overflow-y: auto;
+}
+
+.ai-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.ai-panel-heading h3 {
+  margin: 0;
+  color: #a94729;
+}
+
+.ai-panel-heading button {
+  border: 0;
+  background: transparent;
+  color: #a94729;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ai-cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eadbd2;
+}
+
+.ai-cart-item > img {
+  width: 65px;
+  height: 65px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.ai-cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-cart-item-info strong {
+  display: block;
+  font-size: 14px;
+}
+
+.ai-cart-item-info p {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #80675a;
+}
+
+.ai-quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-quantity-controls button {
+  min-width: 27px;
+  height: 27px;
+  border: 1px solid #d8a58c;
+  border-radius: 6px;
+  background: white;
+  color: #a94729;
+  cursor: pointer;
+}
+
+.ai-quantity-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ai-quantity-controls .ai-remove-item {
+  width: auto;
+  padding: 0 8px;
+  color: #c0392b;
+  border-color: #e6b7b0;
+}
+
+.ai-cart-total,
+.ai-checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  margin-top: 8px;
+  border-top: 1px solid #eadbd2;
+  font-size: 17px;
+}
+
+.ai-cart-total strong:last-child,
+.ai-checkout-total strong {
+  color: #a94729;
+}
+
+.ai-checkout-button,
+.ai-payment-failure-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-checkout-button {
+  background: #c65d3a;
+  color: white;
+}
+
+.ai-checkout-button:hover {
+  background: #a94729;
+}
+
+.ai-checkout-button:disabled,
+.ai-payment-failure-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-payment-failure-button {
+  background: #fff;
+  color: #c0392b;
+  border: 1px solid #d98d85;
+}
+
+.ai-checkout-panel label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-checkout-panel input,
+.ai-checkout-panel select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  margin-bottom: 8px;
+  border: 1px solid #e2c9bb;
+  border-radius: 8px;
+  background: white;
+  color: #39251d;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ai-checkout-panel input:focus,
+.ai-checkout-panel select:focus {
+  border-color: #c65d3a;
+}
+
+.ai-address-fields {
+  margin-top: 12px;
+}
+
+.ai-address-fields h4,
+.ai-checkout-panel h4 {
+  color: #a94729;
+  margin: 14px 0 8px;
+}
+
+.ai-payment-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.ai-payment-method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 75px;
+  padding: 8px 5px;
+  border: 1px solid #e2c9bb;
+  border-radius: 9px;
+  background: white;
+  color: #49352b;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ai-payment-method span {
+  font-size: 22px;
+}
+
+.ai-payment-method.selected {
+  border: 2px solid #c65d3a;
+  background: #fff0e8;
+  color: #a94729;
+}
+
+.ai-dummy-notice {
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff0dc;
+  color: #80521f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-dummy-payment-screen {
+  text-align: center;
+}
+
+.ai-dummy-payment-screen h3 {
+  color: #a94729;
+}
+
+.ai-dummy-payment-screen p {
+  font-size: 13px;
+}
+
+.ai-dummy-payment-icon {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.ai-transaction-id {
+  overflow-wrap: anywhere;
+  color: #80675a;
+  font-size: 10px !important;
+}
+
+@media (max-width: 480px) {
+  .ai-cart-panel,
+  .ai-checkout-panel {
+    margin: 8px;
+    padding: 12px;
+  }
+
+  .ai-cart-item {
+    gap: 8px;
+  }
+
+  .ai-cart-item > img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ai-payment-methods {
+    gap: 5px;
+  }
+
+  .ai-payment-method {
+    font-size: 10px;
+  }
+}
+
+/* CART AND CHECKOUT RESPONSIVE FIX */
+
+.ai-cart-panel,
+.ai-checkout-panel {
+  width: calc(100% - 24px);
+  max-height: none;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.ai-cart-item-info strong {
+  overflow-wrap: anywhere;
+}
+
+.ai-cart-item-info .ai-item-price {
+  color: #a94729;
+  font-weight: 700;
+}
+
+.ai-cart-empty {
+  padding: 20px;
+  text-align: center;
+  color: #80675a;
+}
+
+.ai-order-success {
+  padding: 15px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  color: #065f46;
+}
+
+.ai-order-success h3 {
+  margin-top: 0;
+}
+
+.ai-cart-panel button:focus-visible,
+.ai-checkout-panel button:focus-visible {
+  outline: 2px solid #c65d3a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .ai-cart-panel,
+  .ai-checkout-panel {
+    width: calc(100% - 16px);
+  }
+}
+
+
+.ai-order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.ai-order-history-card {
+  background: #fffaf5;
+  border: 1px solid #ead8ca;
+  border-radius: 12px;
+  padding: 14px;
+  color: #333;
+  font-size: 13px;
+}
+
+.ai-order-history-card h4 {
+  margin: 0 0 12px;
+  color: #b95736;
+  font-size: 15px;
+}
+
+.ai-order-history-card p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.ai-order-food-list {
+  border-top: 1px solid #ead8ca;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.ai-order-history-total {
+  border-top: 1px solid #ead8ca;
+  margin-top: 10px;
+  padding-top: 10px;
+  text-align: right;
+  font-weight: 700;
+  color: #b95736;
+}
+
+/* =========================================
+   AI INPUT BUTTON COLOR FIX
+   Force Smart FoodCourt Theme
+========================================= */
+
+.ai-chat-window .ai-chat-input .ai-mic-button,
+.ai-chat-window .ai-chat-input .ai-send-button {
+  background: #c65d3a !important;
+  background-color: #c65d3a !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.ai-chat-window .ai-chat-input .ai-mic-button svg,
+.ai-chat-window .ai-chat-input .ai-send-button svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.ai-chat-window .ai-chat-input .ai-mic-button:hover,
+.ai-chat-window .ai-chat-input .ai-send-button:hover {
+  background: #a94729 !important;
+  background-color: #a94729 !important;
+  color: #ffffff !important;
+}
+
+.ai-chat-window .ai-chat-input .ai-mic-button.listening {
+  background: #a94729 !important;
+  animation: aiMicPulse 1s infinite;
+}
+
+.ai-chat-window .ai-chat-input input {
+  background: #ffffff !important;
+  color: #292524 !important;
+  border: 1px solid #e7e0d8 !important;
+  outline: none;
+}
+
+.ai-chat-window .ai-chat-input input:focus {
+  border-color: #c65d3a !important;
+  box-shadow: 0 0 0 3px rgba(198, 93, 58, 0.12) !important;
+}
+
+@keyframes aiMicPulse {
+  50% {
+    box-shadow: 0 0 0 5px rgba(198, 93, 58, 0.18);
+  }
+}
